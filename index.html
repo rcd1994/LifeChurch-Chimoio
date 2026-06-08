@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Igreja Life Church — Chimoio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#f5f3ee;min-height:100vh;color:#1a1a1a}
+.screen{display:none;min-height:100vh;flex-direction:column}
+.screen.active{display:flex}
+.login-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem}
+.login-card{background:#fff;border-radius:20px;padding:2.5rem;width:100%;max-width:420px;border:1px solid #e8e4dc}
+.brand{text-align:center;margin-bottom:2rem}
+.brand h1{font-family:'Playfair Display',serif;font-size:22px;color:#2d2a22;line-height:1.3}
+.brand p{font-size:13px;color:#888;margin-top:6px}
+.cross{font-size:34px;margin-bottom:8px}
+.role-tabs{display:flex;gap:8px;margin-bottom:1.25rem}
+.role-tab{flex:1;padding:9px;border:1px solid #ddd;border-radius:8px;text-align:center;cursor:pointer;font-size:13px;background:#fff;transition:all 0.2s}
+.role-tab.active{background:#2d2a22;color:#fff;border-color:#2d2a22}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:11px;font-weight:500;color:#666;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px}
+.field input,.field select,.field textarea{width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;background:#fafafa;color:#1a1a1a}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#8B7355;background:#fff}
+.field textarea{resize:vertical;min-height:70px}
+.btn-primary{width:100%;padding:12px;background:#2d2a22;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-primary:hover{background:#4a4232}
+.app-header{background:#2d2a22;color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.app-header.admin-header{background:#1a1818}
+.header-left{display:flex;flex-direction:column}
+.header-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:500;line-height:1.2}
+.header-sub{font-size:11px;opacity:0.55;margin-top:1px;letter-spacing:0.3px}
+.header-right{display:flex;align-items:center;gap:8px}
+.user-info{text-align:right}
+.user-name{font-size:12px;font-weight:500}
+.user-role{font-size:11px;opacity:0.55}
+.btn-sair{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;cursor:pointer;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;transition:background 0.2s}
+.btn-sair:hover{background:rgba(255,255,255,0.2)}
+.nav-tabs{background:#fff;border-bottom:1px solid #e8e4dc;display:flex;overflow-x:auto;flex-shrink:0}
+.nav-tab{padding:11px 14px;font-size:13px;font-weight:500;color:#888;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.nav-tab.active{color:#2d2a22;border-bottom-color:#2d2a22}
+.content{flex:1;padding:20px;max-width:860px;margin:0 auto;width:100%}
+.section-title{font-family:'Playfair Display',serif;font-size:20px;color:#2d2a22;margin-bottom:16px}
+.card{background:#fff;border-radius:14px;border:1px solid #e8e4dc;padding:1.25rem;margin-bottom:12px}
+.badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;display:inline-block}
+.badge-green{background:#eaf3de;color:#3B6D11}
+.badge-amber{background:#FAEEDA;color:#854F0B}
+.badge-blue{background:#E6F1FB;color:#185FA5}
+.badge-gray{background:#F1EFE8;color:#5F5E5A}
+.badge-red{background:#FCEBEB;color:#A32D2D}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:20px}
+.stat-card{background:#fff;border-radius:12px;padding:1rem;border:1px solid #e8e4dc;text-align:center}
+.stat-num{font-size:26px;font-weight:600;color:#2d2a22;font-family:'Playfair Display',serif}
+.stat-label{font-size:11px;color:#888;margin-top:4px;text-transform:uppercase;letter-spacing:0.3px}
+.member-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0ede8}
+.member-item:last-child{border-bottom:none}
+.avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0}
+.av0{background:#f5ede0;color:#8B5E3C}
+.av1{background:#eaf3de;color:#3B6D11}
+.av2{background:#E6F1FB;color:#185FA5}
+.av3{background:#FAEEDA;color:#854F0B}
+.av4{background:#EEEDFE;color:#534AB7}
+.check-btn{width:32px;height:32px;border-radius:50%;border:2px solid #ddd;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s}
+.check-btn.checked{background:#2d2a22;border-color:#2d2a22;color:#fff}
+.att-types{display:flex;gap:8px;margin-bottom:16px}
+.att-type{flex:1;padding:10px;border:1px solid #ddd;border-radius:10px;text-align:center;cursor:pointer;font-size:13px;background:#fff;transition:all 0.2s}
+.att-type.active{background:#2d2a22;color:#fff;border-color:#2d2a22}
+.att-type i{display:block;font-size:20px;margin-bottom:4px}
+.btn-sm{padding:8px 14px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:5px;border:none}
+.btn-outline{background:#fff;color:#2d2a22;border:1px solid #2d2a22!important}
+.btn-dark{background:#2d2a22;color:#fff}
+.btn-danger-sm{background:#fff;color:#A32D2D;border:1px solid #A32D2D!important}
+.btn-warning{background:#FAEEDA;color:#854F0B;border:1px solid #FAC775!important}
+.btn-sm:hover{opacity:0.85}
+.report-table{width:100%;border-collapse:collapse;font-size:13px}
+.report-table th{background:#f5f3ee;padding:8px 10px;text-align:left;font-weight:500;color:#666;font-size:11px;text-transform:uppercase;letter-spacing:0.3px}
+.report-table td{padding:9px 10px;border-bottom:1px solid #f0ede8}
+.report-table tr:last-child td{border-bottom:none}
+.lider-card{background:#fff;border-radius:14px;border:1px solid #e8e4dc;padding:1rem 1.25rem;margin-bottom:10px;display:flex;align-items:center;gap:14px}
+.lider-avatar{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;flex-shrink:0}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal{background:#fff;border-radius:16px;padding:1.5rem;width:100%;max-width:460px;max-height:90vh;overflow-y:auto}
+.modal h3{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:1rem}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:1.25rem}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2d2a22;color:#fff;padding:10px 22px;border-radius:10px;font-size:13px;z-index:300;opacity:0;transition:opacity 0.3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+.loading-overlay{position:fixed;inset:0;background:rgba(245,243,238,0.92);display:flex;align-items:center;justify-content:center;z-index:200;flex-direction:column;gap:12px}
+.spinner{width:32px;height:32px;border:3px solid #e8e4dc;border-top-color:#2d2a22;border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty-state{text-align:center;padding:2rem;color:#888;font-size:13px}
+.empty-state i{font-size:36px;display:block;margin-bottom:8px;opacity:0.4}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:14px;border-bottom:1px solid #f5f3ee}
+.info-row:last-child{border-bottom:none}
+.info-label{color:#888;font-size:13px}
+.config-section{background:#fff;border-radius:14px;border:1px solid #e8e4dc;padding:1.25rem;margin-bottom:16px}
+.config-section h4{font-size:15px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.pass-input-wrap{position:relative}
+.pass-input-wrap input{padding-right:40px}
+.pass-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#888;font-size:16px;display:flex;align-items:center}
+.confirm-modal{background:#fff;border-radius:16px;padding:1.5rem;width:100%;max-width:340px;text-align:center}
+.confirm-modal .icon{font-size:40px;margin-bottom:10px}
+.confirm-modal h3{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:6px}
+.confirm-modal p{font-size:13px;color:#888;margin-bottom:1.25rem}
+.confirm-modal .btns{display:flex;gap:8px;justify-content:center}
+.online-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;display:inline-block;margin-right:4px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+</style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <div style="font-size:13px;color:#888" id="loading-msg">A conectar ao servidor...</div>
+</div>
+
+<div class="modal-overlay hidden" id="modal-sair">
+  <div class="confirm-modal">
+    <div class="icon">👋</div>
+    <h3>Sair da sessão?</h3>
+    <p>Tem a certeza que deseja sair?</p>
+    <div class="btns">
+      <button class="btn-sm btn-outline" onclick="closeM('modal-sair')">Cancelar</button>
+      <button class="btn-sm btn-dark" onclick="confirmarSair()"><i class="ti ti-logout"></i> Sair</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="screen" id="screen-login">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="brand">
+        <div class="cross">✝</div>
+        <h1>Igreja Life Church<br><span style="font-size:16px;opacity:0.7">Chimoio</span></h1>
+        <p>Sistema de Gestão de Presenças</p>
+      </div>
+      <div class="role-tabs">
+        <div class="role-tab active" id="rt-lider" onclick="switchRole('lider')"><i class="ti ti-user"></i> Líder</div>
+        <div class="role-tab" id="rt-admin" onclick="switchRole('admin')"><i class="ti ti-shield"></i> Administrador</div>
+      </div>
+      <div id="sec-lider">
+        <div class="field"><label>Selecione o líder</label>
+          <select id="sel-lider"><option value="">A carregar...</option></select>
+        </div>
+        <div class="field"><label>Senha</label>
+          <div class="pass-input-wrap">
+            <input type="password" id="lider-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin('lider')">
+            <button class="pass-toggle" onclick="togglePwd('lider-pass',this)"><i class="ti ti-eye"></i></button>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="doLogin('lider')">Entrar como Líder</button>
+      </div>
+      <div id="sec-admin" class="hidden">
+        <div class="field"><label>Utilizador</label><input type="text" id="admin-user" value="admin"></div>
+        <div class="field"><label>Senha</label>
+          <div class="pass-input-wrap">
+            <input type="password" id="admin-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin('admin')">
+            <button class="pass-toggle" onclick="togglePwd('admin-pass',this)"><i class="ti ti-eye"></i></button>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="doLogin('admin')">Entrar como Administrador</button>
+      </div>
+      <p style="text-align:center;font-size:11px;color:#aaa;margin-top:12px">Senha padrão: <strong>1234</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- APP LÍDER -->
+<div class="screen" id="screen-lider">
+  <div class="app-header">
+    <div class="header-left">
+      <div class="header-title">Igreja Life Church</div>
+      <div class="header-sub"><span class="online-dot"></span>CHIMOIO — ONLINE</div>
+    </div>
+    <div class="header-right">
+      <div class="user-info">
+        <div class="user-name" id="lider-hname"></div>
+        <div class="user-role">Líder</div>
+      </div>
+      <button class="btn-sair" onclick="pedirSair()"><i class="ti ti-logout"></i> Sair</button>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showLTab('lt-home')"><i class="ti ti-home"></i> Início</div>
+    <div class="nav-tab" onclick="showLTab('lt-attend')"><i class="ti ti-calendar-check"></i> Presenças</div>
+    <div class="nav-tab" onclick="showLTab('lt-members')"><i class="ti ti-users"></i> Membros</div>
+    <div class="nav-tab" onclick="showLTab('lt-report')"><i class="ti ti-report"></i> Relatório</div>
+    <div class="nav-tab" onclick="showLTab('lt-config')"><i class="ti ti-settings"></i> Config.</div>
+  </div>
+
+  <div id="lt-home" class="content">
+    <p style="font-size:13px;color:#888;margin-bottom:16px" id="lider-date"></p>
+    <div class="stats" id="lider-stats"></div>
+    <div class="section-title">Acções rápidas</div>
+    <div class="card" style="cursor:pointer" onclick="showLTab('lt-attend')">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="width:44px;height:44px;background:#f5ede0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px">📋</div>
+        <div><div style="font-weight:600;font-size:15px">Registar presenças</div><div style="font-size:12px;color:#888">Culto ou célula</div></div>
+        <i class="ti ti-chevron-right" style="margin-left:auto;color:#888"></i>
+      </div>
+    </div>
+    <div class="card" style="cursor:pointer" onclick="openAddMember()">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="width:44px;height:44px;background:#eaf3de;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px">➕</div>
+        <div><div style="font-weight:600;font-size:15px">Adicionar membro</div><div style="font-size:12px;color:#888">À minha célula</div></div>
+        <i class="ti ti-chevron-right" style="margin-left:auto;color:#888"></i>
+      </div>
+    </div>
+    <div class="card" style="cursor:pointer" onclick="showLTab('lt-report')">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="width:44px;height:44px;background:#E6F1FB;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px">📊</div>
+        <div><div style="font-weight:600;font-size:15px">Ver relatório</div><div style="font-size:12px;color:#888" id="l-month-lbl"></div></div>
+        <i class="ti ti-chevron-right" style="margin-left:auto;color:#888"></i>
+      </div>
+    </div>
+  </div>
+
+  <div id="lt-attend" class="content hidden">
+    <div class="section-title">Registar presenças</div>
+    <div class="field"><label>Data do evento</label><input type="date" id="att-date" style="max-width:220px" onchange="renderChecklist()"></div>
+    <div class="att-types">
+      <div class="att-type active" id="btn-culto" onclick="setAttType('culto')"><i class="ti ti-building-church"></i>Culto</div>
+      <div class="att-type" id="btn-celula" onclick="setAttType('celula')"><i class="ti ti-home-heart"></i>Célula</div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="font-weight:600;font-size:15px" id="att-title">Culto</div>
+        <span class="badge badge-amber" id="att-badge">0 presentes</span>
+      </div>
+      <div id="checklist"></div>
+    </div>
+    <button class="btn-primary" onclick="saveAttendance()"><i class="ti ti-device-floppy"></i> Guardar presenças</button>
+  </div>
+
+  <div id="lt-members" class="content hidden">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <div class="section-title" style="margin-bottom:0">Membros da minha célula</div>
+      <button class="btn-sm btn-dark" onclick="openAddMember()"><i class="ti ti-plus"></i> Adicionar</button>
+    </div>
+    <div id="l-members-list"></div>
+  </div>
+
+  <div id="lt-report" class="content hidden">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+      <div class="section-title" style="margin-bottom:0">Relatório da minha célula</div>
+      <select id="l-report-month" onchange="renderLReport()" style="padding:6px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;font-family:'DM Sans',sans-serif"></select>
+    </div>
+    <div class="stats" id="l-report-stats"></div>
+    <div class="card">
+      <div style="font-weight:600;font-size:15px;margin-bottom:12px">Presença por membro</div>
+      <div style="overflow-x:auto">
+        <table class="report-table">
+          <thead><tr><th>Membro</th><th>Cultos</th><th>Células</th><th>%</th><th>Status</th></tr></thead>
+          <tbody id="l-report-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="lt-config" class="content hidden">
+    <div class="section-title">Configurações</div>
+    <div class="config-section">
+      <h4><i class="ti ti-user-circle" style="font-size:18px;color:#8B7355"></i> O meu perfil</h4>
+      <div id="lider-perfil-info"></div>
+    </div>
+    <div class="config-section">
+      <h4><i class="ti ti-lock" style="font-size:18px;color:#8B7355"></i> Alterar a minha senha</h4>
+      <div class="field"><label>Senha actual</label>
+        <div class="pass-input-wrap"><input type="password" id="l-pass-atual" placeholder="••••••••"><button class="pass-toggle" onclick="togglePwd('l-pass-atual',this)"><i class="ti ti-eye"></i></button></div>
+      </div>
+      <div class="field"><label>Nova senha</label>
+        <div class="pass-input-wrap"><input type="password" id="l-pass-nova" placeholder="••••••••"><button class="pass-toggle" onclick="togglePwd('l-pass-nova',this)"><i class="ti ti-eye"></i></button></div>
+      </div>
+      <div class="field"><label>Confirmar nova senha</label>
+        <div class="pass-input-wrap"><input type="password" id="l-pass-confirm" placeholder="••••••••"><button class="pass-toggle" onclick="togglePwd('l-pass-confirm',this)"><i class="ti ti-eye"></i></button></div>
+      </div>
+      <button class="btn-sm btn-dark" onclick="liderChangePwd()"><i class="ti ti-key"></i> Alterar senha</button>
+    </div>
+    <div style="margin-top:8px">
+      <button class="btn-sm btn-danger-sm" style="width:100%;justify-content:center;padding:12px" onclick="pedirSair()">
+        <i class="ti ti-logout"></i> Sair da sessão
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- APP ADMIN -->
+<div class="screen" id="screen-admin">
+  <div class="app-header admin-header">
+    <div class="header-left">
+      <div class="header-title">Igreja Life Church</div>
+      <div class="header-sub"><span class="online-dot"></span>CHIMOIO — ADMINISTRAÇÃO</div>
+    </div>
+    <div class="header-right">
+      <div class="user-info">
+        <div class="user-name">Pastor Geral</div>
+        <div class="user-role">Administrador</div>
+      </div>
+      <button class="btn-sair" onclick="pedirSair()"><i class="ti ti-logout"></i> Sair</button>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showATab('at-lideres')"><i class="ti ti-users"></i> Líderes</div>
+    <div class="nav-tab" onclick="showATab('at-report')"><i class="ti ti-report"></i> Relatório Geral</div>
+    <div class="nav-tab" onclick="showATab('at-config')"><i class="ti ti-settings"></i> Config.</div>
+  </div>
+
+  <div id="at-lideres" class="content">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <div class="section-title" style="margin-bottom:0">Gestão de líderes</div>
+      <button class="btn-sm btn-dark" onclick="openAddLider()"><i class="ti ti-plus"></i> Novo líder</button>
+    </div>
+    <div class="stats" id="admin-stats"></div>
+    <div id="admin-lideres-list"></div>
+  </div>
+
+  <div id="at-report" class="content hidden">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+      <div class="section-title" style="margin-bottom:0">Relatório geral</div>
+      <select id="a-report-month" onchange="renderAReport()" style="padding:6px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;font-family:'DM Sans',sans-serif"></select>
+      <button class="btn-sm btn-outline" onclick="window.print()"><i class="ti ti-printer"></i> Imprimir</button>
+    </div>
+    <div class="stats" id="a-report-stats"></div>
+    <div id="a-report-content"></div>
+  </div>
+
+  <div id="at-config" class="content hidden">
+    <div class="section-title">Configurações</div>
+    <div class="config-section">
+      <h4><i class="ti ti-lock" style="font-size:18px;color:#8B7355"></i> Alterar senha do administrador</h4>
+      <div class="field"><label>Senha actual</label>
+        <div class="pass-input-wrap"><input type="password" id="a-pass-atual" placeholder="••••••••"><button class="pass-toggle" onclick="togglePwd('a-pass-atual',this)"><i class="ti ti-eye"></i></button></div>
+      </div>
+      <div class="field"><label>Nova senha</label>
+        <div class="pass-input-wrap"><input type="password" id="a-pass-nova" placeholder="••••••••"><button class="pass-toggle" onclick="togglePwd('a-pass-nova',this)"><i class="ti ti-eye"></i></button></div>
+      </div>
+      <div class="field"><label>Confirmar nova senha</label>
+        <div class="pass-input-wrap"><input type="password" id="a-pass-confirm" placeholder="••••••••"><button class="pass-toggle" onclick="togglePwd('a-pass-confirm',this)"><i class="ti ti-eye"></i></button></div>
+      </div>
+      <button class="btn-sm btn-dark" onclick="adminChangePwd()"><i class="ti ti-key"></i> Alterar senha</button>
+    </div>
+    <div class="config-section">
+      <h4><i class="ti ti-refresh" style="font-size:18px;color:#854F0B"></i> Redefinir senha de líder</h4>
+      <p style="font-size:13px;color:#888;margin-bottom:12px">Use quando um líder perder o acesso à conta.</p>
+      <div class="field"><label>Selecionar líder</label><select id="a-reset-lider-sel"></select></div>
+      <div class="field"><label>Nova senha para o líder</label>
+        <div class="pass-input-wrap"><input type="password" id="a-reset-pass" placeholder="Nova senha..."><button class="pass-toggle" onclick="togglePwd('a-reset-pass',this)"><i class="ti ti-eye"></i></button></div>
+      </div>
+      <button class="btn-sm btn-warning" onclick="adminResetLiderPwd()"><i class="ti ti-refresh"></i> Redefinir senha</button>
+    </div>
+    <div style="margin-top:8px">
+      <button class="btn-sm btn-danger-sm" style="width:100%;justify-content:center;padding:12px" onclick="pedirSair()">
+        <i class="ti ti-logout"></i> Sair da sessão
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay hidden" id="modal-add-lider">
+  <div class="modal">
+    <h3>Registar novo líder</h3>
+    <div class="field"><label>Nome completo *</label><input type="text" id="nl-name" placeholder="Ex: Pr. Ana Cumbe"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="field"><label>Contacto *</label><input type="text" id="nl-phone" placeholder="+258 84..."></div>
+      <div class="field"><label>Email</label><input type="text" id="nl-email" placeholder="email@..."></div>
+    </div>
+    <div class="field"><label>Nome da célula</label><input type="text" id="nl-celula" placeholder="Ex: Célula Esperança"></div>
+    <div class="field"><label>Morada</label><textarea id="nl-morada" placeholder="Bairro, cidade..."></textarea></div>
+    <div class="field"><label>Senha inicial *</label>
+      <div class="pass-input-wrap"><input type="password" id="nl-pass" value="1234"><button class="pass-toggle" onclick="togglePwd('nl-pass',this)"><i class="ti ti-eye"></i></button></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sm btn-outline" onclick="closeM('modal-add-lider')">Cancelar</button>
+      <button class="btn-sm btn-dark" onclick="addLider()">Registar líder</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="modal-lider-detail">
+  <div class="modal">
+    <h3 id="ld-title"></h3>
+    <div id="ld-body"></div>
+    <div class="modal-actions">
+      <button class="btn-sm btn-danger-sm" onclick="deleteLider()"><i class="ti ti-trash"></i> Remover</button>
+      <button class="btn-sm btn-outline" onclick="closeM('modal-lider-detail')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="modal-add-member">
+  <div class="modal">
+    <h3>Novo membro</h3>
+    <div class="field"><label>Nome completo *</label><input type="text" id="nm-name" placeholder="Ex: João Sitoe"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="field"><label>Contacto *</label><input type="text" id="nm-phone" placeholder="+258 84..."></div>
+      <div class="field"><label>Idade</label><input type="number" id="nm-age" placeholder="25" min="1" max="120"></div>
+    </div>
+    <div class="field"><label>Morada *</label><textarea id="nm-morada" placeholder="Bairro, cidade..."></textarea></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="field"><label>Tipo</label>
+        <select id="nm-type"><option>Membro activo</option><option>Visitante</option><option>Novo convertido</option></select>
+      </div>
+      <div class="field"><label>Sexo</label>
+        <select id="nm-gender"><option value="M">Masculino</option><option value="F">Feminino</option></select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sm btn-outline" onclick="closeM('modal-add-member')">Cancelar</button>
+      <button class="btn-sm btn-dark" onclick="addMember()">Guardar membro</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="modal-member-detail">
+  <div class="modal">
+    <h3 id="md-name"></h3>
+    <div id="md-body"></div>
+    <div class="modal-actions">
+      <button class="btn-sm btn-danger-sm" onclick="deleteMember()"><i class="ti ti-trash"></i> Remover</button>
+      <button class="btn-sm btn-outline" onclick="closeM('modal-member-detail')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, collection, getDocs, deleteDoc, query, where } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+// ════════════ FIREBASE CONFIG ════════════
+const firebaseConfig = {
+  apiKey: "AIzaSyDkGtE88pYYVtazwVcQoK0aeJsALUPt9n8",
+  authDomain: "life-church-chimoio.firebaseapp.com",
+  projectId: "life-church-chimoio",
+  storageBucket: "life-church-chimoio.firebasestorage.app",
+  messagingSenderId: "1019531100012",
+  appId: "1:1019531100012:web:44592c80a7edecece0bd49"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// ════════════ STATE ════════════
+let curLiderId = null;
+let attType = 'culto';
+let localAtt = {};
+let selLiderId = null;
+let selMemberId = null;
+let cachedLideres = null;
+let cachedMembers = {};
+
+// ════════════ DB HELPERS ════════════
+async function getLideres() {
+  const snap = await getDocs(collection(db, 'lideres'));
+  cachedLideres = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  return cachedLideres;
+}
+
+async function saveLider(lider) {
+  await setDoc(doc(db, 'lideres', lider.id), lider);
+}
+
+async function deleteLiderDoc(lid) {
+  await deleteDoc(doc(db, 'lideres', lid));
+}
+
+async function getMembers(lid) {
+  const snap = await getDocs(collection(db, 'lideres', lid, 'members'));
+  cachedMembers[lid] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  return cachedMembers[lid];
+}
+
+async function saveMember(lid, member) {
+  await setDoc(doc(db, 'lideres', lid, 'members', member.id), member);
+}
+
+async function deleteMemberDoc(lid, mid) {
+  await deleteDoc(doc(db, 'lideres', lid, 'members', mid));
+}
+
+async function getAtt(lid, eKey) {
+  const snap = await getDoc(doc(db, 'attendance', lid + '_' + eKey.replace('|','_')));
+  return snap.exists() ? snap.data() : null;
+}
+
+async function saveAttDoc(lid, eKey, data) {
+  await setDoc(doc(db, 'attendance', lid + '_' + eKey.replace('|','_')), data);
+}
+
+async function getAllAttForLider(lid, monthPrefix) {
+  const snap = await getDocs(collection(db, 'attendance'));
+  return snap.docs
+    .filter(d => d.id.startsWith(lid + '_') && d.data().date && d.data().date.startsWith(monthPrefix))
+    .map(d => ({ key: d.id.replace(lid + '_', '').replace('_', '|'), ...d.data() }));
+}
+
+async function getAdminCfg() {
+  const snap = await getDoc(doc(db, 'config', 'admin'));
+  return snap.exists() ? snap.data() : { pass: '1234' };
+}
+
+async function saveAdminCfg(cfg) {
+  await setDoc(doc(db, 'config', 'admin'), cfg);
+}
+
+// ════════════ INIT ════════════
+async function init() {
+  showL('A conectar ao servidor...');
+  try {
+    // Init admin config if not exists
+    const cfg = await getAdminCfg();
+    if (!cfg.pass) await saveAdminCfg({ pass: '1234' });
+
+    await loadLiderSel();
+    hideL();
+    document.getElementById('screen-login').classList.add('active');
+  } catch (e) {
+    document.getElementById('loading-msg').textContent = 'Erro de conexão. Verifique a internet.';
+    console.error(e);
+  }
+}
+
+// ════════════ AUTH ════════════
+window.switchRole = function(r) {
+  document.getElementById('rt-lider').classList.toggle('active', r === 'lider');
+  document.getElementById('rt-admin').classList.toggle('active', r === 'admin');
+  document.getElementById('sec-lider').classList.toggle('hidden', r !== 'lider');
+  document.getElementById('sec-admin').classList.toggle('hidden', r !== 'admin');
+};
+
+async function loadLiderSel() {
+  const lideres = await getLideres();
+  document.getElementById('sel-lider').innerHTML =
+    '<option value="">Selecione...</option>' +
+    lideres.map(l => `<option value="${l.id}">${l.name}</option>`).join('');
+}
+
+window.doLogin = async function(role) {
+  if (role === 'lider') {
+    const lid = document.getElementById('sel-lider').value;
+    const pass = document.getElementById('lider-pass').value;
+    if (!lid) { showToast('Selecione o líder'); return; }
+    showL('A verificar...');
+    const lideres = await getLideres();
+    const lider = lideres.find(l => l.id === lid);
+    if (!lider || pass !== lider.pass) { hideL(); showToast('Senha incorrecta'); return; }
+    curLiderId = lid;
+    document.getElementById('lider-hname').textContent = lider.name;
+    await initLider(lider);
+    document.getElementById('screen-login').classList.remove('active');
+    document.getElementById('screen-lider').classList.add('active');
+    hideL();
+  } else {
+    const pass = document.getElementById('admin-pass').value;
+    showL('A verificar...');
+    const cfg = await getAdminCfg();
+    if (pass !== cfg.pass) { hideL(); showToast('Senha incorrecta'); return; }
+    await initAdmin();
+    document.getElementById('screen-login').classList.remove('active');
+    document.getElementById('screen-admin').classList.add('active');
+    hideL();
+  }
+};
+
+window.pedirSair = function() { document.getElementById('modal-sair').classList.remove('hidden'); };
+window.confirmarSair = function() {
+  closeM('modal-sair');
+  curLiderId = null; localAtt = {}; cachedMembers = {};
+  ['screen-lider', 'screen-admin'].forEach(s => document.getElementById(s).classList.remove('active'));
+  document.getElementById('screen-login').classList.add('active');
+  document.getElementById('lider-pass').value = '';
+  document.getElementById('admin-pass').value = '';
+  loadLiderSel();
+  showToast('Sessão terminada. Até logo!');
+};
+
+window.togglePwd = function(id, btn) {
+  const inp = document.getElementById(id);
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  btn.innerHTML = show ? '<i class="ti ti-eye-off"></i>' : '<i class="ti ti-eye"></i>';
+};
+
+// ════════════ LÍDER APP ════════════
+async function initLider(lider) {
+  const now = new Date();
+  document.getElementById('lider-date').textContent = now.toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('att-date').value = now.toISOString().slice(0, 10);
+  const months = buildMonths();
+  populateSel('l-report-month', months);
+  document.getElementById('l-month-lbl').textContent = months[0].label;
+  document.getElementById('lider-perfil-info').innerHTML = `
+    <div class="info-row"><span class="info-label">Nome</span><span>${lider.name || '—'}</span></div>
+    <div class="info-row"><span class="info-label">Célula</span><span>${lider.celula || '—'}</span></div>
+    <div class="info-row"><span class="info-label">Contacto</span><span>${lider.phone || '—'}</span></div>
+    <div class="info-row"><span class="info-label">Email</span><span>${lider.email || '—'}</span></div>
+    <div class="info-row"><span class="info-label">Morada</span><span>${lider.morada || '—'}</span></div>`;
+  await renderLStats();
+  await renderChecklist();
+  await renderLMembers();
+  await renderLReport();
+  showLTab('lt-home');
+}
+
+window.showLTab = function(id) {
+  document.querySelectorAll('#screen-lider .nav-tab').forEach((t, i) => {
+    t.classList.toggle('active', ['lt-home', 'lt-attend', 'lt-members', 'lt-report', 'lt-config'][i] === id);
+  });
+  document.querySelectorAll('#screen-lider [id^="lt-"]').forEach(el => el.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+};
+
+async function renderLStats() {
+  const members = await getMembers(curLiderId);
+  const now = new Date();
+  const mk = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const snap = await getDocs(collection(db, 'attendance'));
+  let c = 0, ce = 0, evts = new Set();
+  snap.docs.forEach(d => {
+    const data = d.data();
+    if (data.liderId !== curLiderId || !data.date || !data.date.startsWith(mk)) return;
+    evts.add(d.id);
+    const cnt = Object.values(data.present || {}).filter(Boolean).length;
+    if (data.type === 'culto') c += cnt; else ce += cnt;
+  });
+  const pct = members.length > 0 && evts.size > 0 ? Math.round(((c + ce) / (members.length * evts.size * 2)) * 100) : 0;
+  document.getElementById('lider-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${members.length}</div><div class="stat-label">Membros</div></div>
+    <div class="stat-card"><div class="stat-num">${c}</div><div class="stat-label">Presenças culto</div></div>
+    <div class="stat-card"><div class="stat-num">${ce}</div><div class="stat-label">Presenças célula</div></div>
+    <div class="stat-card"><div class="stat-num">${pct}%</div><div class="stat-label">Taxa média</div></div>`;
+}
+
+window.renderChecklist = async function() {
+  const members = await getMembers(curLiderId);
+  const dv = document.getElementById('att-date').value;
+  const eKey = `${attType}|${dv}`;
+  if (!localAtt[eKey]) {
+    const existing = await getAtt(curLiderId, eKey);
+    localAtt[eKey] = existing ? existing.present || {} : {};
+  }
+  let count = 0;
+  const html = members.length === 0
+    ? '<div class="empty-state"><i class="ti ti-users"></i>Sem membros. Adicione primeiro.</div>'
+    : members.map((m, i) => {
+      const ch = localAtt[eKey][m.id] || false;
+      if (ch) count++;
+      return `<div class="member-item">
+        <div class="avatar av${i % 5}">${ini(m.name)}</div>
+        <div class="member-info"><div class="member-name">${m.name}</div><div class="member-sub">${m.phone || '—'}</div></div>
+        <button class="check-btn ${ch ? 'checked' : ''}" onclick="toggleAtt('${m.id}','${eKey}')">${ch ? '<i class="ti ti-check"></i>' : ''}</button>
+      </div>`;
+    }).join('');
+  document.getElementById('checklist').innerHTML = html;
+  document.getElementById('att-badge').textContent = `${count} presente${count !== 1 ? 's' : ''}`;
+  document.getElementById('att-title').textContent = (attType === 'culto' ? 'Culto' : 'Célula') + ' — ' + fmtDate(dv);
+};
+
+window.toggleAtt = function(mId, eKey) {
+  if (!localAtt[eKey]) localAtt[eKey] = {};
+  localAtt[eKey][mId] = !localAtt[eKey][mId];
+  renderChecklist();
+};
+
+window.setAttType = function(t) {
+  attType = t;
+  document.getElementById('btn-culto').classList.toggle('active', t === 'culto');
+  document.getElementById('btn-celula').classList.toggle('active', t === 'celula');
+  renderChecklist();
+};
+
+window.saveAttendance = async function() {
+  const dv = document.getElementById('att-date').value;
+  if (!dv) { showToast('Selecione a data'); return; }
+  showL('A guardar na nuvem...');
+  const eKey = `${attType}|${dv}`;
+  await saveAttDoc(curLiderId, eKey, {
+    liderId: curLiderId, type: attType, date: dv,
+    present: localAtt[eKey] || {}, savedAt: new Date().toISOString()
+  });
+  hideL(); showToast('Presenças guardadas na nuvem! ☁️');
+  renderLStats();
+};
+
+async function renderLMembers() {
+  const members = await getMembers(curLiderId);
+  const tb = { 'Membro activo': 'badge-green', 'Visitante': 'badge-amber', 'Novo convertido': 'badge-blue' };
+  document.getElementById('l-members-list').innerHTML = members.length === 0
+    ? '<div class="empty-state"><i class="ti ti-users"></i>Sem membros ainda.</div>'
+    : members.map((m, i) => `
+      <div class="card" style="padding:1rem;cursor:pointer" onclick="openMemberDetail('${m.id}')">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="avatar av${i % 5}">${ini(m.name)}</div>
+          <div style="flex:1">
+            <div style="font-weight:500;font-size:14px">${m.name}</div>
+            <div style="font-size:12px;color:#888">${m.phone || '—'}</div>
+            <div style="font-size:12px;color:#aaa">${m.morada || '—'}</div>
+          </div>
+          <span class="badge ${tb[m.type] || 'badge-gray'}">${m.type}</span>
+        </div>
+      </div>`).join('');
+}
+
+window.openAddMember = function() {
+  ['nm-name', 'nm-phone', 'nm-age', 'nm-morada'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('modal-add-member').classList.remove('hidden');
+};
+
+window.addMember = async function() {
+  const name = document.getElementById('nm-name').value.trim();
+  const phone = document.getElementById('nm-phone').value.trim();
+  if (!name) { showToast('Insira o nome'); return; }
+  if (!phone) { showToast('Insira o contacto'); return; }
+  showL('A guardar...');
+  const member = {
+    id: curLiderId + '_m' + Date.now(), liderId: curLiderId, name, phone,
+    morada: document.getElementById('nm-morada').value.trim(),
+    age: parseInt(document.getElementById('nm-age').value) || null,
+    type: document.getElementById('nm-type').value,
+    gender: document.getElementById('nm-gender').value,
+    joinedAt: new Date().toISOString().slice(0, 10)
+  };
+  await saveMember(curLiderId, member);
+  closeM('modal-add-member');
+  await renderLMembers(); renderChecklist(); renderLStats();
+  hideL(); showToast(`${name} adicionado(a)!`);
+};
+
+window.openMemberDetail = async function(mId) {
+  const members = await getMembers(curLiderId);
+  const m = members.find(x => x.id === mId); if (!m) return;
+  selMemberId = mId;
+  document.getElementById('md-name').textContent = m.name;
+  const tb = { 'Membro activo': 'badge-green', 'Visitante': 'badge-amber', 'Novo convertido': 'badge-blue' };
+  document.getElementById('md-body').innerHTML = `
+    <div style="display:flex;flex-direction:column">
+      <div class="info-row"><span class="info-label">Tipo</span><span class="badge ${tb[m.type] || 'badge-gray'}">${m.type}</span></div>
+      <div class="info-row"><span class="info-label">Contacto</span><span>${m.phone || '—'}</span></div>
+      <div class="info-row"><span class="info-label">Morada</span><span style="text-align:right;max-width:220px">${m.morada || '—'}</span></div>
+      <div class="info-row"><span class="info-label">Idade</span><span>${m.age ? m.age + ' anos' : '—'}</span></div>
+      <div class="info-row"><span class="info-label">Sexo</span><span>${m.gender === 'F' ? 'Feminino' : 'Masculino'}</span></div>
+      <div class="info-row"><span class="info-label">Desde</span><span>${m.joinedAt || '—'}</span></div>
+    </div>`;
+  document.getElementById('modal-member-detail').classList.remove('hidden');
+};
+
+window.deleteMember = async function() {
+  if (!selMemberId || !confirm('Remover este membro?')) return;
+  showL('A remover...');
+  await deleteMemberDoc(curLiderId, selMemberId);
+  delete cachedMembers[curLiderId];
+  closeM('modal-member-detail');
+  await renderLMembers(); renderChecklist(); renderLStats();
+  hideL(); showToast('Membro removido');
+};
+
+window.renderLReport = async function() {
+  showL('A gerar relatório...');
+  const mv = document.getElementById('l-report-month').value;
+  const members = await getMembers(curLiderId);
+  const snap = await getDocs(collection(db, 'attendance'));
+  const evts = snap.docs
+    .filter(d => d.data().liderId === curLiderId && d.data().date && d.data().date.startsWith(mv))
+    .map(d => d.data());
+  const cN = evts.filter(e => e.type === 'culto').length;
+  const ceN = evts.filter(e => e.type === 'celula').length;
+  const tot = cN + ceN; let sum = 0;
+  const rows = members.map(m => {
+    let c = 0, ce = 0;
+    evts.forEach(e => { if (e.present && e.present[m.id]) { if (e.type === 'culto') c++; else ce++; } });
+    const pct = tot > 0 ? Math.round(((c + ce) / tot) * 100) : 0; sum += pct;
+    const col = pct >= 75 ? '#3B6D11' : pct >= 50 ? '#854F0B' : '#A32D2D';
+    const st = pct >= 75 ? '<span class="badge badge-green">Regular</span>' : pct >= 50 ? '<span class="badge badge-amber">Irregular</span>' : '<span class="badge badge-red">Ausente</span>';
+    return `<tr><td><strong>${m.name}</strong></td><td>${c}${cN > 0 ? '/' + cN : ''}</td><td>${ce}${ceN > 0 ? '/' + ceN : ''}</td><td style="color:${col};font-weight:500">${pct}%</td><td>${st}</td></tr>`;
+  }).join('');
+  const avg = members.length > 0 ? Math.round(sum / members.length) : 0;
+  document.getElementById('l-report-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${cN}</div><div class="stat-label">Cultos</div></div>
+    <div class="stat-card"><div class="stat-num">${ceN}</div><div class="stat-label">Células</div></div>
+    <div class="stat-card"><div class="stat-num">${members.length}</div><div class="stat-label">Membros</div></div>
+    <div class="stat-card"><div class="stat-num">${avg}%</div><div class="stat-label">Média</div></div>`;
+  document.getElementById('l-report-body').innerHTML = rows || `<tr><td colspan="5" style="text-align:center;padding:20px;color:#888">Sem presenças registadas neste mês.</td></tr>`;
+  hideL();
+};
+
+window.liderChangePwd = async function() {
+  const atual = document.getElementById('l-pass-atual').value;
+  const nova = document.getElementById('l-pass-nova').value;
+  const conf = document.getElementById('l-pass-confirm').value;
+  if (!atual || !nova || !conf) { showToast('Preencha todos os campos'); return; }
+  if (nova !== conf) { showToast('As senhas novas não coincidem'); return; }
+  if (nova.length < 4) { showToast('Mínimo 4 caracteres'); return; }
+  showL('A actualizar...');
+  const lideres = await getLideres();
+  const lider = lideres.find(l => l.id === curLiderId);
+  if (lider.pass !== atual) { hideL(); showToast('Senha actual incorrecta'); return; }
+  lider.pass = nova;
+  await saveLider(lider);
+  cachedLideres = null;
+  ['l-pass-atual', 'l-pass-nova', 'l-pass-confirm'].forEach(id => document.getElementById(id).value = '');
+  hideL(); showToast('Senha alterada com sucesso!');
+};
+
+// ════════════ ADMIN APP ════════════
+async function initAdmin() {
+  const months = buildMonths();
+  populateSel('a-report-month', months);
+  await renderALideres();
+  await renderAStats();
+  await renderAReport();
+  await loadResetSel();
+  showATab('at-lideres');
+}
+
+window.showATab = function(id) {
+  document.querySelectorAll('#screen-admin .nav-tab').forEach((t, i) => {
+    t.classList.toggle('active', ['at-lideres', 'at-report', 'at-config'][i] === id);
+  });
+  document.querySelectorAll('#screen-admin [id^="at-"]').forEach(el => el.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+};
+
+async function renderAStats() {
+  const lideres = await getLideres();
+  let tot = 0;
+  for (const l of lideres) { const ms = await getMembers(l.id); tot += ms.length; }
+  document.getElementById('admin-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${lideres.length}</div><div class="stat-label">Líderes activos</div></div>
+    <div class="stat-card"><div class="stat-num">${tot}</div><div class="stat-label">Total membros</div></div>`;
+}
+
+async function renderALideres() {
+  const lideres = await getLideres();
+  const avC = ['av0', 'av1', 'av2', 'av3', 'av4'];
+  const rows = await Promise.all(lideres.map(async (l, i) => {
+    const ms = await getMembers(l.id);
+    return `<div class="lider-card">
+      <div class="lider-avatar ${avC[i % 5]}">${ini(l.name)}</div>
+      <div style="flex:1">
+        <div style="font-weight:600;font-size:15px">${l.name}</div>
+        <div style="font-size:12px;color:#888">${l.celula || '—'} · ${l.phone || '—'}</div>
+        <div style="font-size:12px;color:#aaa">${ms.length} membro${ms.length !== 1 ? 's' : ''}</div>
+      </div>
+      <button class="btn-sm btn-outline" onclick="openLiderDetail('${l.id}')"><i class="ti ti-eye"></i> Ver</button>
+    </div>`;
+  }));
+  document.getElementById('admin-lideres-list').innerHTML = rows.join('') || '<div class="empty-state"><i class="ti ti-users"></i>Sem líderes.</div>';
+}
+
+window.openAddLider = function() {
+  ['nl-name', 'nl-phone', 'nl-email', 'nl-celula', 'nl-morada'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('nl-pass').value = '1234';
+  document.getElementById('modal-add-lider').classList.remove('hidden');
+};
+
+window.addLider = async function() {
+  const name = document.getElementById('nl-name').value.trim();
+  const phone = document.getElementById('nl-phone').value.trim();
+  const pass = document.getElementById('nl-pass').value.trim();
+  if (!name) { showToast('Insira o nome'); return; }
+  if (!phone) { showToast('Insira o contacto'); return; }
+  if (!pass || pass.length < 4) { showToast('Senha mínimo 4 caracteres'); return; }
+  showL('A registar...');
+  const newL = {
+    id: 'lid_' + Date.now(), name, phone,
+    email: document.getElementById('nl-email').value.trim(),
+    celula: document.getElementById('nl-celula').value.trim(),
+    morada: document.getElementById('nl-morada').value.trim(),
+    pass, createdAt: new Date().toISOString().slice(0, 10)
+  };
+  await saveLider(newL);
+  cachedLideres = null;
+  closeM('modal-add-lider');
+  await renderALideres(); await renderAStats(); await loadLiderSel(); await loadResetSel();
+  hideL(); showToast(`${name} registado(a)!`);
+};
+
+window.openLiderDetail = async function(lid) {
+  const lideres = await getLideres();
+  const l = lideres.find(x => x.id === lid); if (!l) return;
+  selLiderId = lid;
+  const ms = await getMembers(lid);
+  document.getElementById('ld-title').textContent = l.name;
+  document.getElementById('ld-body').innerHTML = `
+    <div style="display:flex;flex-direction:column">
+      <div class="info-row"><span class="info-label">Célula</span><span>${l.celula || '—'}</span></div>
+      <div class="info-row"><span class="info-label">Contacto</span><span>${l.phone || '—'}</span></div>
+      <div class="info-row"><span class="info-label">Email</span><span>${l.email || '—'}</span></div>
+      <div class="info-row"><span class="info-label">Morada</span><span style="text-align:right;max-width:200px">${l.morada || '—'}</span></div>
+      <div class="info-row"><span class="info-label">Registado em</span><span>${l.createdAt || '—'}</span></div>
+      <div class="info-row"><span class="info-label">Total membros</span><span>${ms.length}</span></div>
+    </div>`;
+  document.getElementById('modal-lider-detail').classList.remove('hidden');
+};
+
+window.deleteLider = async function() {
+  if (!selLiderId || !confirm('Remover este líder e todos os seus membros?')) return;
+  showL('A remover...');
+  await deleteLiderDoc(selLiderId);
+  cachedLideres = null; delete cachedMembers[selLiderId];
+  closeM('modal-lider-detail');
+  await renderALideres(); await renderAStats(); await loadLiderSel(); await loadResetSel();
+  hideL(); showToast('Líder removido');
+};
+
+async function loadResetSel() {
+  const lideres = await getLideres();
+  document.getElementById('a-reset-lider-sel').innerHTML = lideres.map(l => `<option value="${l.id}">${l.name}</option>`).join('');
+}
+
+window.adminChangePwd = async function() {
+  const atual = document.getElementById('a-pass-atual').value;
+  const nova = document.getElementById('a-pass-nova').value;
+  const conf = document.getElementById('a-pass-confirm').value;
+  if (!atual || !nova || !conf) { showToast('Preencha todos os campos'); return; }
+  if (nova !== conf) { showToast('As senhas novas não coincidem'); return; }
+  if (nova.length < 4) { showToast('Mínimo 4 caracteres'); return; }
+  showL('A actualizar...');
+  const cfg = await getAdminCfg();
+  if (cfg.pass !== atual) { hideL(); showToast('Senha actual incorrecta'); return; }
+  cfg.pass = nova;
+  await saveAdminCfg(cfg);
+  ['a-pass-atual', 'a-pass-nova', 'a-pass-confirm'].forEach(id => document.getElementById(id).value = '');
+  hideL(); showToast('Senha do administrador alterada!');
+};
+
+window.adminResetLiderPwd = async function() {
+  const lid = document.getElementById('a-reset-lider-sel').value;
+  const nova = document.getElementById('a-reset-pass').value.trim();
+  if (!lid) { showToast('Selecione um líder'); return; }
+  if (!nova || nova.length < 4) { showToast('Mínimo 4 caracteres'); return; }
+  showL('A redefinir...');
+  const lideres = await getLideres();
+  const lider = lideres.find(l => l.id === lid); if (!lider) { hideL(); return; }
+  lider.pass = nova;
+  await saveLider(lider);
+  cachedLideres = null;
+  document.getElementById('a-reset-pass').value = '';
+  hideL(); showToast(`Senha de ${lider.name} redefinida!`);
+};
+
+window.renderAReport = async function() {
+  showL('A gerar relatório geral...');
+  const mv = document.getElementById('a-report-month').value;
+  const lideres = await getLideres();
+  const attSnap = await getDocs(collection(db, 'attendance'));
+  const allAtt = attSnap.docs.map(d => d.data());
+  let totM = 0, totC = 0, totCe = 0, sumPct = 0, pctN = 0;
+  const sections = await Promise.all(lideres.map(async l => {
+    const members = await getMembers(l.id); totM += members.length;
+    const evts = allAtt.filter(e => e.liderId === l.id && e.date && e.date.startsWith(mv));
+    const cN = evts.filter(e => e.type === 'culto').length;
+    const ceN = evts.filter(e => e.type === 'celula').length;
+    totC += cN; totCe += ceN; const tot = cN + ceN; let lSum = 0;
+    const rows = members.map(m => {
+      let c = 0, ce = 0;
+      evts.forEach(e => { if (e.present && e.present[m.id]) { if (e.type === 'culto') c++; else ce++; } });
+      const pct = tot > 0 ? Math.round(((c + ce) / tot) * 100) : 0;
+      lSum += pct; sumPct += pct; pctN++;
+      const col = pct >= 75 ? '#3B6D11' : pct >= 50 ? '#854F0B' : '#A32D2D';
+      const st = pct >= 75 ? '<span class="badge badge-green">Regular</span>' : pct >= 50 ? '<span class="badge badge-amber">Irregular</span>' : '<span class="badge badge-red">Ausente</span>';
+      return `<tr><td>${m.name}</td><td>${m.phone || '—'}</td><td>${c}${cN > 0 ? '/' + cN : ''}</td><td>${ce}${ceN > 0 ? '/' + ceN : ''}</td><td style="color:${col};font-weight:500">${pct}%</td><td>${st}</td></tr>`;
+    }).join('');
+    const lAvg = members.length > 0 ? Math.round(lSum / members.length) : 0;
+    return `<div class="card" style="margin-bottom:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div><div style="font-weight:600;font-size:15px">${l.name}</div><div style="font-size:12px;color:#888">${l.celula || ''} · ${members.length} membros</div></div>
+        <span class="badge ${lAvg >= 75 ? 'badge-green' : lAvg >= 50 ? 'badge-amber' : 'badge-red'}">${lAvg}% média</span>
+      </div>
+      ${members.length === 0 ? '<div style="text-align:center;padding:12px;color:#888;font-size:13px">Sem membros.</div>' : `
+      <div style="overflow-x:auto"><table class="report-table">
+        <thead><tr><th>Membro</th><th>Contacto</th><th>Cultos</th><th>Células</th><th>%</th><th>Status</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>`}
+    </div>`;
+  }));
+  const avg = pctN > 0 ? Math.round(sumPct / pctN) : 0;
+  document.getElementById('a-report-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${lideres.length}</div><div class="stat-label">Líderes</div></div>
+    <div class="stat-card"><div class="stat-num">${totM}</div><div class="stat-label">Membros</div></div>
+    <div class="stat-card"><div class="stat-num">${totC}</div><div class="stat-label">Cultos reg.</div></div>
+    <div class="stat-card"><div class="stat-num">${totCe}</div><div class="stat-label">Células reg.</div></div>
+    <div class="stat-card"><div class="stat-num">${avg}%</div><div class="stat-label">Presença geral</div></div>`;
+  document.getElementById('a-report-content').innerHTML = sections.join('');
+  hideL();
+};
+
+// ════════════ UTILS ════════════
+function ini(n) { return n.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase(); }
+function fmtDate(d) { if (!d) return ''; return new Date(d + 'T12:00:00').toLocaleDateString('pt-PT', { day: 'numeric', month: 'short' }); }
+window.closeM = function(id) { document.getElementById(id).classList.add('hidden'); };
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2800); }
+function showL(msg) { document.getElementById('loading-msg').textContent = msg || ''; document.getElementById('loading').classList.remove('hidden'); }
+function hideL() { document.getElementById('loading').classList.add('hidden'); }
+function buildMonths() { const now = new Date(), r = []; for (let i = 0; i < 6; i++) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); r.push({ val: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`, label: d.toLocaleDateString('pt-PT', { month: 'long', year: 'numeric' }) }); } return r; }
+function populateSel(id, months) { document.getElementById(id).innerHTML = months.map(m => `<option value="${m.val}">${m.label}</option>`).join(''); }
+
+init();
+</script>
+</body>
+</html>
